@@ -1,0 +1,3146 @@
+{
+  "suite": "documents",
+  "vectors": [
+    {
+      "id": "settings-reference",
+      "kind": "settings",
+      "description": "The reference settings",
+      "document": {
+        "interfaces": [
+          {
+            "id": "crm-lists",
+            "title": "Lead lists",
+            "major": 2,
+            "visibility": {
+              "card": "company",
+              "connect": "approval_required"
+            },
+            "change_requests": "locked",
+            "deprecation": {
+              "window_days": 90
+            },
+            "vocabulary": ["marketing@1.2", "party@1.4"],
+            "must_understand": [
+              {
+                "path": "consent.email",
+                "values": ["opted_out"]
+              },
+              {
+                "path": "do_not_contact"
+              }
+            ],
+            "blueprints": []
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "settings-open-short-window",
+      "kind": "settings",
+      "description": "An open interface may have a deprecation window under 90 days",
+      "document": {
+        "interfaces": [
+          {
+            "id": "crm-lists",
+            "title": "Lead lists",
+            "major": 2,
+            "visibility": {
+              "card": "company",
+              "connect": "approval_required"
+            },
+            "change_requests": "open",
+            "deprecation": {
+              "window_days": 30
+            },
+            "vocabulary": ["marketing@1.2", "party@1.4"],
+            "must_understand": [
+              {
+                "path": "consent.email",
+                "values": ["opted_out"]
+              },
+              {
+                "path": "do_not_contact"
+              }
+            ],
+            "blueprints": []
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "settings-locked-short-window",
+      "kind": "settings",
+      "description": "A locked interface needs a deprecation window of at least 90 days",
+      "document": {
+        "interfaces": [
+          {
+            "id": "crm-lists",
+            "title": "Lead lists",
+            "major": 2,
+            "visibility": {
+              "card": "company",
+              "connect": "approval_required"
+            },
+            "change_requests": "locked",
+            "deprecation": {
+              "window_days": 30
+            },
+            "vocabulary": ["marketing@1.2", "party@1.4"],
+            "must_understand": [
+              {
+                "path": "consent.email",
+                "values": ["opted_out"]
+              },
+              {
+                "path": "do_not_contact"
+              }
+            ],
+            "blueprints": []
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "interfaces[0].deprecation.window_days"
+          }
+        ]
+      }
+    },
+    {
+      "id": "settings-unknown-connect",
+      "kind": "settings",
+      "description": "visibility.connect takes only the listed values",
+      "document": {
+        "interfaces": [
+          {
+            "id": "crm-lists",
+            "title": "Lead lists",
+            "major": 2,
+            "visibility": {
+              "card": "company",
+              "connect": "anyone"
+            },
+            "change_requests": "locked",
+            "deprecation": {
+              "window_days": 90
+            },
+            "vocabulary": ["marketing@1.2", "party@1.4"],
+            "must_understand": [
+              {
+                "path": "consent.email",
+                "values": ["opted_out"]
+              },
+              {
+                "path": "do_not_contact"
+              }
+            ],
+            "blueprints": []
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "interfaces[0].visibility.connect"
+          }
+        ]
+      }
+    },
+    {
+      "id": "settings-duplicate-id",
+      "kind": "settings",
+      "description": "Interface ids are unique within an app",
+      "document": {
+        "interfaces": [
+          {
+            "id": "crm-lists",
+            "title": "Lead lists",
+            "major": 2,
+            "visibility": {
+              "card": "company",
+              "connect": "approval_required"
+            },
+            "change_requests": "locked",
+            "deprecation": {
+              "window_days": 90
+            },
+            "vocabulary": ["marketing@1.2", "party@1.4"],
+            "must_understand": [
+              {
+                "path": "consent.email",
+                "values": ["opted_out"]
+              },
+              {
+                "path": "do_not_contact"
+              }
+            ],
+            "blueprints": []
+          },
+          {
+            "id": "crm-lists",
+            "title": "Lead lists",
+            "major": 2,
+            "visibility": {
+              "card": "company",
+              "connect": "approval_required"
+            },
+            "change_requests": "locked",
+            "deprecation": {
+              "window_days": 90
+            },
+            "vocabulary": ["marketing@1.2", "party@1.4"],
+            "must_understand": [
+              {
+                "path": "consent.email",
+                "values": ["opted_out"]
+              },
+              {
+                "path": "do_not_contact"
+              }
+            ],
+            "blueprints": []
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "interfaces[1].id"
+          }
+        ]
+      }
+    },
+    {
+      "id": "settings-bad-id",
+      "kind": "settings",
+      "description": "An interface id is lowercase letters, digits and hyphens",
+      "document": {
+        "interfaces": [
+          {
+            "id": "CRM Lists",
+            "title": "Lead lists",
+            "major": 2,
+            "visibility": {
+              "card": "company",
+              "connect": "approval_required"
+            },
+            "change_requests": "locked",
+            "deprecation": {
+              "window_days": 90
+            },
+            "vocabulary": ["marketing@1.2", "party@1.4"],
+            "must_understand": [
+              {
+                "path": "consent.email",
+                "values": ["opted_out"]
+              },
+              {
+                "path": "do_not_contact"
+              }
+            ],
+            "blueprints": []
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "interfaces[0].id"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contract-reference",
+      "kind": "contract",
+      "description": "The reference contract, with a local $ref",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "given": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["opted_out"]
+          },
+          {
+            "path": "do_not_contact"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "contract-pilot-crm-leads",
+      "kind": "contract",
+      "description": "A pilot app's contract (crm-leads.contract.json)",
+      "document": {
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ],
+        "events": [],
+        "version": "1.0.0",
+        "contract": "crm-leads",
+        "operations": [
+          {
+            "kind": "query",
+            "name": "deal.list",
+            "path": "/ix/v1/deals",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [],
+              "properties": {
+                "stage": {
+                  "enum": ["lead", "qualified", "proposal", "negotiation", "won", "lost"],
+                  "type": "string"
+                }
+              }
+            },
+            "method": "GET",
+            "output": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": ["deals"],
+              "properties": {
+                "deals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "companyId",
+                      "contactId",
+                      "owner",
+                      "amount",
+                      "stage",
+                      "closeDate",
+                      "closedAt",
+                      "source",
+                      "createdAt",
+                      "updatedAt",
+                      "company",
+                      "contact"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "owner": {
+                        "type": "string"
+                      },
+                      "stage": {
+                        "enum": ["lead", "qualified", "proposal", "negotiation", "won", "lost"],
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": "integer"
+                      },
+                      "source": {
+                        "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                        "type": "string"
+                      },
+                      "company": {
+                        "type": ["object", "null"],
+                        "required": ["id", "name"],
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "contact": {
+                        "type": ["object", "null"],
+                        "required": ["id", "name"],
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "closedAt": {
+                        "type": ["string", "null"]
+                      },
+                      "closeDate": {
+                        "type": "string"
+                      },
+                      "companyId": {
+                        "type": ["integer", "null"]
+                      },
+                      "contactId": {
+                        "type": ["integer", "null"]
+                      },
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "updatedAt": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Lists deals, newest first, optionally at one stage, such as won"
+          },
+          {
+            "kind": "query",
+            "name": "lead.get",
+            "path": "/ix/v1/leads/{id}",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [],
+              "properties": {
+                "id": {
+                  "type": ["integer", "null"]
+                }
+              }
+            },
+            "method": "GET",
+            "output": {
+              "$ref": "#/$defs/Lead",
+              "$defs": {
+                "Lead": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "phone",
+                    "title",
+                    "companyId",
+                    "owner",
+                    "status",
+                    "source",
+                    "createdAt"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": ["lead", "qualified", "customer", "inactive"],
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "companyId": {
+                      "type": ["integer", "null"]
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "firstName": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "$schema": "https://json-schema.org/draft/2020-12/schema"
+            },
+            "description": "Reads one lead by its id"
+          },
+          {
+            "kind": "query",
+            "name": "lead.list",
+            "path": "/ix/v1/leads",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [],
+              "properties": {
+                "source": {
+                  "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["lead", "qualified", "customer", "inactive"],
+                  "type": "string"
+                }
+              }
+            },
+            "method": "GET",
+            "output": {
+              "type": "object",
+              "$defs": {
+                "Lead": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "phone",
+                    "title",
+                    "companyId",
+                    "owner",
+                    "status",
+                    "source",
+                    "createdAt"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": ["lead", "qualified", "customer", "inactive"],
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "companyId": {
+                      "type": ["integer", "null"]
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "firstName": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": ["leads"],
+              "properties": {
+                "leads": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Lead"
+                  }
+                }
+              }
+            },
+            "description": "Lists leads and contacts, newest first, optionally by status or source"
+          },
+          {
+            "kind": "command",
+            "name": "lead.upsert",
+            "path": "/ix/v1/leads",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$ref": "#/$defs/LeadUpsert",
+              "$defs": {
+                "LeadUpsert": {
+                  "type": "object",
+                  "required": ["firstName", "email", "owner", "status", "source"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "owner": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "phone": {
+                      "type": "string",
+                      "default": "",
+                      "maxLength": 50
+                    },
+                    "title": {
+                      "type": "string",
+                      "default": "",
+                      "maxLength": 150
+                    },
+                    "source": {
+                      "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": ["lead", "qualified", "customer", "inactive"],
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string",
+                      "default": "",
+                      "maxLength": 100
+                    },
+                    "firstName": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "$schema": "https://json-schema.org/draft/2020-12/schema"
+            },
+            "method": "POST",
+            "output": {
+              "type": "object",
+              "$defs": {
+                "Lead": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "phone",
+                    "title",
+                    "companyId",
+                    "owner",
+                    "status",
+                    "source",
+                    "createdAt"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": ["lead", "qualified", "customer", "inactive"],
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "companyId": {
+                      "type": ["integer", "null"]
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "firstName": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": ["lead", "created"],
+              "properties": {
+                "lead": {
+                  "$ref": "#/$defs/Lead"
+                },
+                "created": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "Adds a lead, or updates the one with the same email"
+          }
+        ],
+        "vocabulary": [],
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "must_understand": []
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "contract-pilot-project-tracker",
+      "kind": "contract",
+      "description": "A pilot app's contract (project-tracker.contract.json)",
+      "document": {
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ],
+        "events": [],
+        "version": "1.0.0",
+        "contract": "project-tracker",
+        "operations": [
+          {
+            "kind": "query",
+            "name": "person.list",
+            "path": "/ix/v1/people",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {}
+            },
+            "method": "GET",
+            "output": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": ["people"],
+              "properties": {
+                "people": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "name", "role", "palette"],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string"
+                      },
+                      "palette": {
+                        "type": "integer",
+                        "maximum": 10,
+                        "minimum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Lists the team, whose ids a project's manager, team and task assignees use"
+          },
+          {
+            "kind": "command",
+            "name": "project.create",
+            "path": "/ix/v1/projects",
+            "hints": {
+              "idempotent": false,
+              "destructive": false
+            },
+            "input": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [
+                "name",
+                "category",
+                "client",
+                "description",
+                "managerId",
+                "teamIds",
+                "startDate",
+                "endDate",
+                "budget",
+                "taskTitles"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 60,
+                  "minLength": 2,
+                  "description": "The project's name."
+                },
+                "budget": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Whole US dollars."
+                },
+                "client": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Who the project is for."
+                },
+                "endDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "teamIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The `people` ids of the rest of the team."
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The kind of work, such as UI/UX Design."
+                },
+                "managerId": {
+                  "type": "string",
+                  "description": "The `people` id of whoever runs it."
+                },
+                "startDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "taskTitles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "The first tasks, assigned to the manager and due on the end date."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What the project is for. May be empty."
+                }
+              }
+            },
+            "method": "POST",
+            "output": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [
+                "id",
+                "name",
+                "category",
+                "client",
+                "description",
+                "managerId",
+                "teamIds",
+                "status",
+                "startDate",
+                "endDate",
+                "budget",
+                "spent",
+                "tasks",
+                "activity"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "spent": {
+                  "type": "integer"
+                },
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "title", "type", "status", "assigneeId", "due"],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "due": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": ["todo", "in-progress", "in-review", "done"],
+                        "type": "string"
+                      },
+                      "assigneeId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "budget": {
+                  "type": "integer"
+                },
+                "client": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["active", "on-hold", "completed", "cancelled"],
+                  "type": "string"
+                },
+                "endDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "teamIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "activity": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "actorId", "text", "at"],
+                    "properties": {
+                      "at": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "actorId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "category": {
+                  "type": "string"
+                },
+                "managerId": {
+                  "type": "string"
+                },
+                "startDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Starts a project, with its first tasks assigned to its manager"
+          },
+          {
+            "kind": "query",
+            "name": "project.get",
+            "path": "/ix/v1/projects/{id}",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": ["id"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              }
+            },
+            "method": "GET",
+            "output": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [
+                "id",
+                "name",
+                "category",
+                "client",
+                "description",
+                "managerId",
+                "teamIds",
+                "status",
+                "startDate",
+                "endDate",
+                "budget",
+                "spent",
+                "tasks",
+                "activity"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "spent": {
+                  "type": "integer"
+                },
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "title", "type", "status", "assigneeId", "due"],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "due": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": ["todo", "in-progress", "in-review", "done"],
+                        "type": "string"
+                      },
+                      "assigneeId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "budget": {
+                  "type": "integer"
+                },
+                "client": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["active", "on-hold", "completed", "cancelled"],
+                  "type": "string"
+                },
+                "endDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "teamIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "activity": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "actorId", "text", "at"],
+                    "properties": {
+                      "at": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "actorId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "category": {
+                  "type": "string"
+                },
+                "managerId": {
+                  "type": "string"
+                },
+                "startDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Reads one project with its tasks and history"
+          },
+          {
+            "kind": "query",
+            "name": "project.list",
+            "path": "/ix/v1/projects",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [],
+              "properties": {
+                "status": {
+                  "enum": ["active", "on-hold", "completed", "cancelled"],
+                  "type": "string"
+                }
+              }
+            },
+            "method": "GET",
+            "output": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": ["projects"],
+              "properties": {
+                "projects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "name", "client", "status", "manager", "endDate", "progress", "openTasks"],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "client": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": ["active", "on-hold", "completed", "cancelled"],
+                        "type": "string"
+                      },
+                      "endDate": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "manager": {
+                        "type": "string"
+                      },
+                      "progress": {
+                        "type": "integer",
+                        "description": "Share of the project's tasks that are done, 0 to 100."
+                      },
+                      "openTasks": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Lists projects with their progress, newest first, optionally by status"
+          },
+          {
+            "kind": "command",
+            "name": "task.create",
+            "path": "/ix/v1/projects/{id}/tasks",
+            "hints": {
+              "idempotent": false,
+              "destructive": false
+            },
+            "input": {
+              "allOf": [
+                {
+                  "type": "object",
+                  "required": ["title", "type", "assigneeId", "due"],
+                  "properties": {
+                    "due": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "assigneeId": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema"
+            },
+            "method": "POST",
+            "output": {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "required": [
+                "id",
+                "name",
+                "category",
+                "client",
+                "description",
+                "managerId",
+                "teamIds",
+                "status",
+                "startDate",
+                "endDate",
+                "budget",
+                "spent",
+                "tasks",
+                "activity"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "spent": {
+                  "type": "integer"
+                },
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "title", "type", "status", "assigneeId", "due"],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "due": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": ["todo", "in-progress", "in-review", "done"],
+                        "type": "string"
+                      },
+                      "assigneeId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "budget": {
+                  "type": "integer"
+                },
+                "client": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["active", "on-hold", "completed", "cancelled"],
+                  "type": "string"
+                },
+                "endDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "teamIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "activity": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "actorId", "text", "at"],
+                    "properties": {
+                      "at": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "actorId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "category": {
+                  "type": "string"
+                },
+                "managerId": {
+                  "type": "string"
+                },
+                "startDate": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Adds a task to a project, as to do"
+          }
+        ],
+        "vocabulary": [],
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "must_understand": [
+          {
+            "path": "budget"
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "contract-must-understand-missing",
+      "kind": "contract",
+      "description": "A must-understand path names a field in some schema",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "given": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["opted_out"]
+          },
+          {
+            "path": "do_not_contact"
+          },
+          {
+            "path": "consent.sms"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "must_understand[2].path"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contract-must-understand-value",
+      "kind": "contract",
+      "description": "A must-understand value is one the field can take",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "given": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["unsubscribed"]
+          },
+          {
+            "path": "do_not_contact"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "must_understand[0].values"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contract-readonly-destructive",
+      "kind": "contract",
+      "description": "A read-only operation is never destructive",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "given": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true,
+              "destructive": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["opted_out"]
+          },
+          {
+            "path": "do_not_contact"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "operations[1].hints"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contract-external-ref",
+      "kind": "contract",
+      "description": "Schemas are self-contained: a $ref resolves inside its own schema",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "$ref": "schemas/name.json"
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["opted_out"]
+          },
+          {
+            "path": "do_not_contact"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "operations[0].input.properties.name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contract-prototype-ref",
+      "kind": "contract",
+      "description": "A $ref doesn't resolve through a language's built-in object members",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "$ref": "#/constructor"
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["opted_out"]
+          },
+          {
+            "path": "do_not_contact"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "operations[0].input.properties.name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contract-path-major",
+      "kind": "contract",
+      "description": "Operation paths sit under /ix/v<major>/ of the contract's version",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v1/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "given": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["opted_out"]
+          },
+          {
+            "path": "do_not_contact"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "operations[0].path"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contract-duplicate-operation",
+      "kind": "contract",
+      "description": "Operation names are unique",
+      "document": {
+        "contract": "crm-lists",
+        "version": "2.1.0",
+        "compatibility": "BACKWARD_TRANSITIVE",
+        "vocabulary": ["marketing@1.2", "party@1.4"],
+        "operations": [
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "given": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.get",
+            "kind": "query",
+            "method": "GET",
+            "path": "/ix/v2/leads/{key}",
+            "description": "Reads one lead by its id or email",
+            "hints": {
+              "readOnly": true
+            },
+            "input": {
+              "type": "object",
+              "required": ["key"],
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "name": "lead.upsert",
+            "kind": "command",
+            "method": "POST",
+            "path": "/ix/v2/leads",
+            "description": "Creates or updates a lead by email",
+            "term": "marketing.Lead",
+            "hints": {
+              "idempotent": true,
+              "destructive": false
+            },
+            "input": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "required": ["email", "consent", "do_not_contact"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "x-term": "party@1.4#ContactPoint.email"
+                },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "given": {
+                      "type": "string"
+                    },
+                    "family": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": ["new", "qualified", "customer", "unknown", "other"]
+                },
+                "stage_source_label": {
+                  "type": "string"
+                },
+                "consent": {
+                  "$ref": "#/$defs/Consent"
+                },
+                "do_not_contact": {
+                  "type": "boolean"
+                }
+              },
+              "$defs": {
+                "Consent": {
+                  "type": "object",
+                  "required": ["email"],
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "enum": ["opted_in", "opted_out", "unknown"]
+                    }
+                  }
+                }
+              }
+            },
+            "output": {
+              "type": "object",
+              "required": ["id", "updated_at"],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "must_understand": [
+          {
+            "path": "consent.email",
+            "values": ["opted_out"]
+          },
+          {
+            "path": "do_not_contact"
+          }
+        ],
+        "errors": [
+          {
+            "code": "version_retired"
+          },
+          {
+            "code": "must_understand_violation"
+          },
+          {
+            "code": "proposal_created"
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "operations[2].name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-reference",
+      "kind": "card",
+      "description": "The card built from the reference settings and contract",
+      "document": {
+        "name": "CRM Lists",
+        "description": "Lead lists",
+        "supportedInterfaces": [
+          {
+            "url": "https://crm-lists.apps.example.com",
+            "protocolBinding": "HTTP+JSON",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "version": "2.1.0",
+        "capabilities": {
+          "extensions": [
+            {
+              "uri": "https://interchange.lithoscloud.com/ext/card/v1",
+              "description": "Lithos Interchange interface card",
+              "required": false,
+              "params": {
+                "owner": "org://acme-realty",
+                "interface": "crm-lists",
+                "contract": {
+                  "version": "2.1.0",
+                  "url": "registry://acme-realty/crm-lists/2.1.0",
+                  "served_versions": ["1.4.2", "2.1.0"]
+                },
+                "change_requests": "locked",
+                "deprecation": {
+                  "window_days": 90
+                },
+                "visibility": {
+                  "card": "company",
+                  "connect": "approval_required"
+                },
+                "instructions": "lithos-apps://apps/app_crm_lists/skills",
+                "vocabulary": ["marketing@1.2", "party@1.4"],
+                "test_data": "preview://app_crm_staging",
+                "blueprints": []
+              }
+            }
+          ]
+        },
+        "defaultInputModes": ["application/json"],
+        "defaultOutputModes": ["application/json"],
+        "skills": [
+          {
+            "id": "lead.upsert",
+            "name": "lead.upsert",
+            "description": "Creates or updates a lead by email",
+            "tags": ["command", "marketing.Lead"]
+          },
+          {
+            "id": "lead.get",
+            "name": "lead.get",
+            "description": "Reads one lead by its id or email",
+            "tags": ["query"]
+          }
+        ],
+        "securitySchemes": {
+          "partnershipToken": {
+            "httpAuthSecurityScheme": {
+              "scheme": "Bearer",
+              "description": "A token the receiver mints when it approves a connection"
+            }
+          }
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "card-no-extension",
+      "kind": "card",
+      "description": "A card carries the Interchange extension",
+      "document": {
+        "name": "CRM Lists",
+        "description": "Lead lists",
+        "supportedInterfaces": [
+          {
+            "url": "https://crm-lists.apps.example.com",
+            "protocolBinding": "HTTP+JSON",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "version": "2.1.0",
+        "capabilities": {
+          "extensions": [
+            {
+              "uri": "https://example.com/other",
+              "description": "Lithos Interchange interface card",
+              "required": false,
+              "params": {
+                "owner": "org://acme-realty",
+                "interface": "crm-lists",
+                "contract": {
+                  "version": "2.1.0",
+                  "url": "registry://acme-realty/crm-lists/2.1.0",
+                  "served_versions": ["1.4.2", "2.1.0"]
+                },
+                "change_requests": "locked",
+                "deprecation": {
+                  "window_days": 90
+                },
+                "visibility": {
+                  "card": "company",
+                  "connect": "approval_required"
+                },
+                "instructions": "lithos-apps://apps/app_crm_lists/skills",
+                "vocabulary": ["marketing@1.2", "party@1.4"],
+                "test_data": "preview://app_crm_staging",
+                "blueprints": []
+              }
+            }
+          ]
+        },
+        "defaultInputModes": ["application/json"],
+        "defaultOutputModes": ["application/json"],
+        "skills": [
+          {
+            "id": "lead.upsert",
+            "name": "lead.upsert",
+            "description": "Creates or updates a lead by email",
+            "tags": ["command", "marketing.Lead"]
+          },
+          {
+            "id": "lead.get",
+            "name": "lead.get",
+            "description": "Reads one lead by its id or email",
+            "tags": ["query"]
+          }
+        ],
+        "securitySchemes": {
+          "partnershipToken": {
+            "httpAuthSecurityScheme": {
+              "scheme": "Bearer",
+              "description": "A token the receiver mints when it approves a connection"
+            }
+          }
+        }
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "capabilities.extensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-served-versions",
+      "kind": "card",
+      "description": "served_versions includes the card's own version",
+      "document": {
+        "name": "CRM Lists",
+        "description": "Lead lists",
+        "supportedInterfaces": [
+          {
+            "url": "https://crm-lists.apps.example.com",
+            "protocolBinding": "HTTP+JSON",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "version": "2.1.0",
+        "capabilities": {
+          "extensions": [
+            {
+              "uri": "https://interchange.lithoscloud.com/ext/card/v1",
+              "description": "Lithos Interchange interface card",
+              "required": false,
+              "params": {
+                "owner": "org://acme-realty",
+                "interface": "crm-lists",
+                "contract": {
+                  "version": "2.1.0",
+                  "url": "registry://acme-realty/crm-lists/2.1.0",
+                  "served_versions": ["1.4.2"]
+                },
+                "change_requests": "locked",
+                "deprecation": {
+                  "window_days": 90
+                },
+                "visibility": {
+                  "card": "company",
+                  "connect": "approval_required"
+                },
+                "instructions": "lithos-apps://apps/app_crm_lists/skills",
+                "vocabulary": ["marketing@1.2", "party@1.4"],
+                "test_data": "preview://app_crm_staging",
+                "blueprints": []
+              }
+            }
+          ]
+        },
+        "defaultInputModes": ["application/json"],
+        "defaultOutputModes": ["application/json"],
+        "skills": [
+          {
+            "id": "lead.upsert",
+            "name": "lead.upsert",
+            "description": "Creates or updates a lead by email",
+            "tags": ["command", "marketing.Lead"]
+          },
+          {
+            "id": "lead.get",
+            "name": "lead.get",
+            "description": "Reads one lead by its id or email",
+            "tags": ["query"]
+          }
+        ],
+        "securitySchemes": {
+          "partnershipToken": {
+            "httpAuthSecurityScheme": {
+              "scheme": "Bearer",
+              "description": "A token the receiver mints when it approves a connection"
+            }
+          }
+        }
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "capabilities.extensions[0].params.contract.served_versions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-unknown-connect",
+      "kind": "card",
+      "description": "The extension's visibility.connect takes only the listed values",
+      "document": {
+        "name": "CRM Lists",
+        "description": "Lead lists",
+        "supportedInterfaces": [
+          {
+            "url": "https://crm-lists.apps.example.com",
+            "protocolBinding": "HTTP+JSON",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "version": "2.1.0",
+        "capabilities": {
+          "extensions": [
+            {
+              "uri": "https://interchange.lithoscloud.com/ext/card/v1",
+              "description": "Lithos Interchange interface card",
+              "required": false,
+              "params": {
+                "owner": "org://acme-realty",
+                "interface": "crm-lists",
+                "contract": {
+                  "version": "2.1.0",
+                  "url": "registry://acme-realty/crm-lists/2.1.0",
+                  "served_versions": ["1.4.2", "2.1.0"]
+                },
+                "change_requests": "locked",
+                "deprecation": {
+                  "window_days": 90
+                },
+                "visibility": {
+                  "card": "company",
+                  "connect": "anyone"
+                },
+                "instructions": "lithos-apps://apps/app_crm_lists/skills",
+                "vocabulary": ["marketing@1.2", "party@1.4"],
+                "test_data": "preview://app_crm_staging",
+                "blueprints": []
+              }
+            }
+          ]
+        },
+        "defaultInputModes": ["application/json"],
+        "defaultOutputModes": ["application/json"],
+        "skills": [
+          {
+            "id": "lead.upsert",
+            "name": "lead.upsert",
+            "description": "Creates or updates a lead by email",
+            "tags": ["command", "marketing.Lead"]
+          },
+          {
+            "id": "lead.get",
+            "name": "lead.get",
+            "description": "Reads one lead by its id or email",
+            "tags": ["query"]
+          }
+        ],
+        "securitySchemes": {
+          "partnershipToken": {
+            "httpAuthSecurityScheme": {
+              "scheme": "Bearer",
+              "description": "A token the receiver mints when it approves a connection"
+            }
+          }
+        }
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "capabilities.extensions[0].params.visibility.connect"
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-no-skills",
+      "kind": "card",
+      "description": "A card is an A2A Agent Card, which lists its skills",
+      "document": {
+        "name": "CRM Lists",
+        "description": "Lead lists",
+        "supportedInterfaces": [
+          {
+            "url": "https://crm-lists.apps.example.com",
+            "protocolBinding": "HTTP+JSON",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "version": "2.1.0",
+        "capabilities": {
+          "extensions": [
+            {
+              "uri": "https://interchange.lithoscloud.com/ext/card/v1",
+              "description": "Lithos Interchange interface card",
+              "required": false,
+              "params": {
+                "owner": "org://acme-realty",
+                "interface": "crm-lists",
+                "contract": {
+                  "version": "2.1.0",
+                  "url": "registry://acme-realty/crm-lists/2.1.0",
+                  "served_versions": ["1.4.2", "2.1.0"]
+                },
+                "change_requests": "locked",
+                "deprecation": {
+                  "window_days": 90
+                },
+                "visibility": {
+                  "card": "company",
+                  "connect": "approval_required"
+                },
+                "instructions": "lithos-apps://apps/app_crm_lists/skills",
+                "vocabulary": ["marketing@1.2", "party@1.4"],
+                "test_data": "preview://app_crm_staging",
+                "blueprints": []
+              }
+            }
+          ]
+        },
+        "defaultInputModes": ["application/json"],
+        "defaultOutputModes": ["application/json"],
+        "securitySchemes": {
+          "partnershipToken": {
+            "httpAuthSecurityScheme": {
+              "scheme": "Bearer",
+              "description": "A token the receiver mints when it approves a connection"
+            }
+          }
+        }
+      },
+      "expect": {
+        "valid": false,
+        "problems": [
+          {
+            "path": "skills"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -31,3 +31,12 @@ release-dry-run: release-script node_modules
 .PHONY: r
 r: release-script node_modules ## Push main, wait for CI, then version, tag, push the tag and watch the release workflow
 	@node scripts/release.mjs $(ARGS)
+
+.PHONY: site
+site:
+	uv run python scripts/spec_site.py site
+
+.PHONY: conformance
+conformance:
+	@test -n "$(ADAPTER)" || { echo 'usage: make conformance ADAPTER="<command>"' >&2; exit 2; }
+	python3 conformance/run.py --adapter "$(ADAPTER)"

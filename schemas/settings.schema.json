@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interchange.lithoscloud.com/schemas/v1/settings.schema.json",
+  "type": "object",
+  "properties": {
+    "interfaces": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,28}[a-z0-9]$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "major": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "visibility": {
+            "type": "object",
+            "properties": {
+              "card": {
+                "type": "string",
+                "enum": ["company", "partners"]
+              },
+              "connect": {
+                "type": "string",
+                "enum": ["approval_required", "auto_for_listed", "closed"]
+              }
+            },
+            "required": ["card", "connect"]
+          },
+          "change_requests": {
+            "type": "string",
+            "enum": ["open", "locked"]
+          },
+          "deprecation": {
+            "type": "object",
+            "properties": {
+              "window_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["window_days"]
+          },
+          "migration": {
+            "type": "object",
+            "properties": {
+              "removal_date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": ["removal_date", "notes"]
+          },
+          "vocabulary": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.]*@\\d+\\.\\d+$"
+            }
+          },
+          "must_understand": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+                },
+                "values": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": ["string", "number", "boolean"]
+                  }
+                }
+              },
+              "required": ["path"]
+            }
+          },
+          "blueprints": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": ["id", "title", "major", "visibility", "change_requests", "deprecation"]
+      }
+    }
+  },
+  "required": ["interfaces"]
+}
