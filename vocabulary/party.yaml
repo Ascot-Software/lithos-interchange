@@ -1,0 +1,102 @@
+id: https://interchange.lithoscloud.com/vocab/party/1.0
+name: party
+title: Party
+description: People and organizations, and how to reach them.
+version: "1.0"
+license: Apache-2.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  party: https://interchange.lithoscloud.com/vocab/party/1.0#
+default_prefix: party
+imports:
+  - linkml:types
+  - core
+
+classes:
+  ContactPoint:
+    description: One way to reach a person or an organization.
+    attributes:
+      label:
+        description: What this contact point is for, in the source app's words, such as Work or Billing.
+        range: string
+      email:
+        description: The email address to write to.
+        range: EmailAddress
+        recommended: true
+      phone:
+        description: The phone number to call.
+        range: PhoneNumber
+        recommended: true
+      preferred:
+        description: Whether this is the preferred way to reach them.
+        range: boolean
+
+  Person:
+    description: A human being, such as a customer, a contact or an employee.
+    attributes:
+      id:
+        description: The source app's identifier for the person.
+        range: Identifier
+        recommended: true
+      given_name:
+        description: The person's given or first name.
+        range: string
+        recommended: true
+      family_name:
+        description: The person's family or last name.
+        range: string
+        recommended: true
+      full_name:
+        description: The person's whole name as they write it, for apps that keep one field.
+        range: string
+        recommended: true
+      email:
+        description: The person's main email address.
+        range: EmailAddress
+        recommended: true
+      phone:
+        description: The person's main phone number.
+        range: PhoneNumber
+      job_title:
+        description: The person's role at their organization.
+        range: string
+      organization_name:
+        description: The name of the organization the person works for.
+        range: string
+      contact_points:
+        description: Other ways to reach the person.
+        range: ContactPoint
+        multivalued: true
+        inlined_as_list: true
+
+  Organization:
+    description: A company, nonprofit, public body or other group that acts as one party.
+    attributes:
+      id:
+        description: The source app's identifier for the organization.
+        range: Identifier
+        recommended: true
+      name:
+        description: The organization's name.
+        range: string
+        required: true
+      website:
+        description: The organization's website.
+        range: WebAddress
+      email_domain:
+        description: The domain its people's email addresses use, such as example.com.
+        range: string
+      country:
+        description: The country the organization is based in.
+        range: CountryCode
+      industry:
+        description: The organization's industry, in the source app's words.
+        range: string
+      employee_count:
+        description: About how many people work there.
+        range: integer
+      contact_points:
+        description: Ways to reach the organization.
+        range: ContactPoint
+        multivalued: true
+        inlined_as_list: true

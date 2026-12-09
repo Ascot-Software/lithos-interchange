@@ -11,6 +11,7 @@ LOCAL.md
 AGENTS.md
 .playwright-mcp/
 /scripts/release.mjs
+/scripts/bump-plugin-version.mjs
 /scripts/comments.py
 /scripts/comments.py.lock
 /.lithos/

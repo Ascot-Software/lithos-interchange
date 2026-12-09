@@ -1,0 +1,9 @@
+{
+  "name": "lithos-interchange",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "commit-and-tag-version": "13.3.0"
+  }
+}

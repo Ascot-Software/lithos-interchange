@@ -1,0 +1,280 @@
+id: https://interchange.lithoscloud.com/vocab/marketing/1.0
+name: marketing
+title: Marketing
+description: Leads, audiences, campaigns, consent and the engagement they produce.
+version: "1.0"
+license: Apache-2.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  marketing: https://interchange.lithoscloud.com/vocab/marketing/1.0#
+default_prefix: marketing
+imports:
+  - linkml:types
+  - core
+
+classes:
+  Lead:
+    description: A person who may become a customer, and where they are in the sales process.
+    attributes:
+      id:
+        description: The source app's identifier for the lead.
+        range: Identifier
+        recommended: true
+      given_name:
+        description: The lead's given or first name.
+        range: string
+        recommended: true
+      family_name:
+        description: The lead's family or last name.
+        range: string
+        recommended: true
+      email:
+        description: The lead's email address.
+        range: EmailAddress
+        recommended: true
+      phone:
+        description: The lead's phone number.
+        range: PhoneNumber
+      company_name:
+        description: The organization the lead works for.
+        range: string
+      job_title:
+        description: The lead's role at their organization.
+        range: string
+      status:
+        description: Where the lead is in the sales process.
+        range: LeadStatus
+        recommended: true
+      status_source_label:
+        description: The status as the source app names it.
+        range: string
+      source:
+        description: How the lead was found.
+        range: LeadSource
+      source_source_label:
+        description: The source as the source app names it.
+        range: string
+      owner_email:
+        description: The email address of the person responsible for the lead.
+        range: EmailAddress
+      created_at:
+        description: When the lead was first recorded.
+        range: Timestamp
+
+  Audience:
+    description: A group of people chosen to receive the same marketing.
+    attributes:
+      id:
+        description: The source app's identifier for the audience.
+        range: Identifier
+        recommended: true
+      name:
+        description: The audience's name.
+        range: string
+        required: true
+      description:
+        description: Who belongs to the audience, in plain words.
+        range: string
+      size:
+        description: How many people are in the audience.
+        range: integer
+
+  Campaign:
+    description: A planned piece of marketing, sent through one channel over a period of time.
+    attributes:
+      id:
+        description: The source app's identifier for the campaign.
+        range: Identifier
+        recommended: true
+      name:
+        description: The campaign's name.
+        range: string
+        required: true
+      channel:
+        description: How the campaign reaches people.
+        range: CampaignChannel
+        recommended: true
+      channel_source_label:
+        description: The channel as the source app names it.
+        range: string
+      status:
+        description: Where the campaign is in its life.
+        range: CampaignStatus
+        recommended: true
+      status_source_label:
+        description: The status as the source app names it.
+        range: string
+      starts_at:
+        description: When the campaign starts.
+        range: Timestamp
+      ends_at:
+        description: When the campaign ends.
+        range: Timestamp
+      budget:
+        description: What the campaign may spend.
+        range: Money
+        inlined: true
+
+  Consent:
+    description: A person's permission, or refusal, to be contacted for a purpose.
+    attributes:
+      email:
+        description: The email address of the person the consent belongs to.
+        range: EmailAddress
+        required: true
+      purpose:
+        description: What the consent covers, such as marketing email or product updates.
+        range: string
+        required: true
+      status:
+        description: Whether the person gave or withdrew consent.
+        range: ConsentStatus
+        required: true
+      status_source_label:
+        description: The status as the source app names it.
+        range: string
+      recorded_at:
+        description: When the person gave or withdrew consent.
+        range: Timestamp
+        required: true
+      method:
+        description: How consent was collected, such as a signup form, in the source app's words.
+        range: string
+      expires_at:
+        description: When the consent stops applying, if it does.
+        range: Timestamp
+
+  EngagementEvent:
+    description: One thing a person did in response to marketing.
+    attributes:
+      id:
+        description: The source app's identifier for the event.
+        range: Identifier
+        recommended: true
+      kind:
+        description: What the person did.
+        range: EngagementKind
+        required: true
+      kind_source_label:
+        description: The kind as the source app names it.
+        range: string
+      occurred_at:
+        description: When it happened.
+        range: Timestamp
+        required: true
+      email:
+        description: The email address of the person who did it.
+        range: EmailAddress
+        recommended: true
+      campaign_id:
+        description: The source app's identifier for the campaign it responded to.
+        range: Identifier
+      url:
+        description: The page or link involved.
+        range: WebAddress
+
+enums:
+  LeadStatus:
+    description: Where a lead is in the sales process.
+    permissible_values:
+      new:
+        description: Recorded, and nobody has contacted them yet.
+      contacted:
+        description: Someone has reached out.
+      qualified:
+        description: A good fit, worth pursuing.
+      converted:
+        description: Became a customer or an opportunity.
+      disqualified:
+        description: Not a fit, and no longer pursued.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A status none of the others describe; the source label says which.
+  LeadSource:
+    description: How a lead was found.
+    permissible_values:
+      website:
+        description: A form or chat on the organization's website.
+      referral:
+        description: Someone recommended them.
+      event:
+        description: An event, conference or webinar.
+      outbound:
+        description: The organization reached out first.
+      partner:
+        description: A partner organization sent them.
+      advertising:
+        description: A paid advertisement.
+      social:
+        description: A social network.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A source none of the others describe; the source label says which.
+  CampaignChannel:
+    description: How a campaign reaches people.
+    permissible_values:
+      email:
+        description: Email.
+      social:
+        description: Social networks.
+      search:
+        description: Search engines.
+      display:
+        description: Display advertising.
+      event:
+        description: An event, conference or webinar.
+      direct_mail:
+        description: Post.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A channel none of the others describe; the source label says which.
+  CampaignStatus:
+    description: Where a campaign is in its life.
+    permissible_values:
+      draft:
+        description: Being prepared.
+      scheduled:
+        description: Ready, and waiting for its start.
+      active:
+        description: Running now.
+      paused:
+        description: Stopped for now.
+      completed:
+        description: Finished.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A status none of the others describe; the source label says which.
+  ConsentStatus:
+    description: Whether a person gave or withdrew consent.
+    permissible_values:
+      granted:
+        description: The person agreed.
+      withdrawn:
+        description: The person refused, or took back an earlier agreement.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A status none of the others describe; the source label says which.
+  EngagementKind:
+    description: What a person did in response to marketing.
+    permissible_values:
+      email_opened:
+        description: Opened an email.
+      link_clicked:
+        description: Clicked a link.
+      form_submitted:
+        description: Submitted a form.
+      page_viewed:
+        description: Viewed a page.
+      meeting_booked:
+        description: Booked a meeting.
+      unsubscribed:
+        description: Asked to stop receiving it.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A kind none of the others describe; the source label says which.
