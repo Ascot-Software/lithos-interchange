@@ -5,6 +5,30 @@ format, the vocabulary and the compatibility rules, with a conformance suite oth
 run. Licensed under [Apache-2.0](LICENSE). The spec lives at
 [interchange.lithoscloud.com](https://interchange.lithoscloud.com).
 
+## What's here
+
+| Folder | Holds |
+| --- | --- |
+| [`spec/`](spec) | The spec's pages, in Markdown |
+| [`schemas/`](schemas) | JSON Schema 2020-12 for the settings, the contract and the card extension's parameters |
+| [`vocabulary/`](vocabulary) | The vocabulary's LinkML sources |
+| [`conformance/`](conformance) | The conformance suite: test vectors and `run.py` |
+
+`make site` renders `site/`, which the Pages workflow publishes at the spec domain on every push
+to `main`.
+
+## Conformance
+
+Any implementation can check itself: write an adapter that answers the suite's requests, one JSON
+line each, and run
+
+```sh
+python3 conformance/run.py --adapter "<the command that starts your adapter>"
+```
+
+The [conformance page](https://interchange.lithoscloud.com/spec/conformance/) describes the
+requests and answers. Lithos runs the suite on every change.
+
 ## The vocabulary
 
 Shared terms two apps can agree on, so a connector between them maps a field once and both sides
@@ -59,6 +83,7 @@ make setup-env   # shared tooling from ../lithos-dev-tools
 make lint        # LinkML's lint, then the vocabulary rules
 make test        # pytest
 make build       # generates dist/
+make site        # renders the spec site into site/
 make r           # release: tag, then the Release workflow publishes the artifacts
 ```
 

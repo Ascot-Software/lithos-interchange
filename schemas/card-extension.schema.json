@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interchange.lithoscloud.com/ext/card/v1/schema.json",
+  "type": "object",
+  "properties": {
+    "owner": {
+      "type": "string",
+      "pattern": "^org:\\/\\/[a-z0-9-]+$"
+    },
+    "interface": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,28}[a-z0-9]$"
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^registry:\\/\\/"
+        },
+        "served_versions": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+          }
+        }
+      },
+      "required": ["version", "url", "served_versions"]
+    },
+    "change_requests": {
+      "type": "string",
+      "enum": ["open", "locked"]
+    },
+    "deprecation": {
+      "type": "object",
+      "properties": {
+        "window_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["window_days"]
+    },
+    "visibility": {
+      "type": "object",
+      "properties": {
+        "card": {
+          "type": "string",
+          "enum": ["company", "partners"]
+        },
+        "connect": {
+          "type": "string",
+          "enum": ["approval_required", "auto_for_listed", "closed"]
+        }
+      },
+      "required": ["card", "connect"]
+    },
+    "instructions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vocabulary": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.]*@\\d+\\.\\d+$"
+      }
+    },
+    "test_data": {
+      "type": "string"
+    },
+    "blueprints": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": ["owner", "interface", "contract", "change_requests", "deprecation", "visibility", "instructions"]
+}

@@ -1,0 +1,343 @@
+{
+  "suite": "signatures",
+  "vectors": [
+    {
+      "id": "valid",
+      "description": "A signature by the sender's published key verifies",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8iLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o"
+      }
+    },
+    {
+      "id": "reordered-members",
+      "description": "The signature covers the canonical form, so member order doesn't matter",
+      "payload": {
+        "data": {
+          "status": "new",
+          "email": "ada@example.com"
+        },
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "source": "org://acme-realty/app/app_crm",
+        "id": "01JEXAMPLE0000000000000000",
+        "specversion": "1.0"
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8iLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o"
+      }
+    },
+    {
+      "id": "second-key",
+      "description": "During rotation the receiver accepts either published key",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6IjRHb0ZIbUZCQU9zVGJQYjVlTmgtZXFJckRQQjUwOFZUd3l3M2pkR01Xc0kiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..SmxxNkTuBq3nwn0A-wvs-U0X51UcvT3voSE8-d-rW4TicwhiiDePf4X5aqE9y-Z1m6Gq5CwkT5mZTw1xPf8lBA",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        },
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "lXJORIIe8-xPDgalolHQBQU-8E_QUX3RvC1IP2OxS8M",
+          "kid": "4GoFHmFBAOsTbPb5eNh-eqIrDPB508VTwyw3jdGMWsI",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": true,
+        "kid": "4GoFHmFBAOsTbPb5eNh-eqIrDPB508VTwyw3jdGMWsI"
+      }
+    },
+    {
+      "id": "tampered",
+      "description": "A changed payload fails",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "qualified"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8iLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "id": "unknown-key",
+      "description": "A key the sender doesn't publish is refused as unknown",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8iLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "lXJORIIe8-xPDgalolHQBQU-8E_QUX3RvC1IP2OxS8M",
+          "kid": "4GoFHmFBAOsTbPb5eNh-eqIrDPB508VTwyw3jdGMWsI",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "unknown_key"
+      }
+    },
+    {
+      "id": "wrong-key-same-kid",
+      "description": "A signature that fails under the named key is a bad signature",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8iLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "lXJORIIe8-xPDgalolHQBQU-8E_QUX3RvC1IP2OxS8M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "id": "attached",
+      "description": "The payload is detached: the middle part is empty",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8iLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ.eyJzcGVjdmVyc2lvbiI6IjEuMCIsImlkIjoiMDFKRVhBTVBMRTAwMDAwMDAwMDAwMDAwMDAiLCJzb3VyY2UiOiJvcmc6Ly9hY21lLXJlYWx0eS9hcHAvYXBwX2NybSIsInR5cGUiOiJjcm0tbGlzdHMubGVhZC51cHNlcnQiLCJ0aW1lIjoiMjAyNi0xMi0wOVQxNDozMDowMFoiLCJkYXRhIjp7ImVtYWlsIjoiYWRhQGV4YW1wbGUuY29tIiwic3RhdHVzIjoibmV3In19.bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "id": "encoded-payload",
+      "description": "b64 is false and listed in crit",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8ifQ..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "id": "wrong-alg",
+      "description": "alg is EdDSA",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImpjakJrRUswQzRHbU1iNlJUYnlmcnltUERhQWtNc2JnOXJOZzJUQkUzMm8iLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "id": "no-kid",
+      "description": "The header names its key",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..bGQ1BIHM1wLYVS7Nx9AcQ_B1Q4oJ1cCnrDVIcdFMoe9PfnI41XUAJwF8YJOyaw_-e2jceVLo3xHUPfZXEVzhAg",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "id": "empty",
+      "description": "A missing signature is malformed",
+      "payload": {
+        "specversion": "1.0",
+        "id": "01JEXAMPLE0000000000000000",
+        "source": "org://acme-realty/app/app_crm",
+        "type": "crm-lists.lead.upsert",
+        "time": "2026-12-09T14:30:00Z",
+        "data": {
+          "email": "ada@example.com",
+          "status": "new"
+        }
+      },
+      "signature": "",
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "dtgAG76OKKEAKIP5LHP7wVC67wLhX31lSYwcjYhCm1M",
+          "kid": "jcjBkEK0C4GmMb6RTbyfrymPDaAkMsbg9rNg2TBE32o",
+          "alg": "EdDSA",
+          "use": "sig"
+        }
+      ],
+      "expect": {
+        "ok": false,
+        "reason": "malformed"
+      }
+    }
+  ]
+}

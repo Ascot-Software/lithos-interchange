@@ -1,0 +1,53 @@
+{
+  "suite": "canonicalization",
+  "vectors": [
+    {
+      "id": "rfc8785-sample",
+      "description": "The sample in RFC 8785 section 3.2.2",
+      "input": "{\"numbers\":[333333333.33333329,1E30,4.50,2e-3,0.000000000000000000000000001],\"string\":\"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\"literals\":[null,true,false]}",
+      "expect": {
+        "canonical": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}"
+      }
+    },
+    {
+      "id": "sort-utf16",
+      "description": "Keys sort by UTF-16 code units, as in RFC 8785 section 3.2.3",
+      "input": "{\"\\u20ac\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"\\ufb33\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"\\ud83d\\ude00\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"\\u00f6\":\"Latin Small Letter O With Diaeresis\"}",
+      "expect": {
+        "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}"
+      }
+    },
+    {
+      "id": "numbers",
+      "description": "Numbers serialize as ECMAScript does, and -0 as 0",
+      "input": "[1e21,1e-7,0.30000000000000004,-0,100,9007199254740992,1.0,-1.5e-10]",
+      "expect": {
+        "canonical": "[1e+21,1e-7,0.30000000000000004,0,100,9007199254740992,1,-1.5e-10]"
+      }
+    },
+    {
+      "id": "nesting",
+      "description": "Objects sort at every depth; arrays keep their order",
+      "input": "{\"b\":[{\"z\":1,\"y\":{\"d\":1,\"c\":2}}],\"a\":\"x\"}",
+      "expect": {
+        "canonical": "{\"a\":\"x\",\"b\":[{\"y\":{\"c\":2,\"d\":1},\"z\":1}]}"
+      }
+    },
+    {
+      "id": "whitespace",
+      "description": "Whitespace between tokens is dropped",
+      "input": " { \"a\" : [ 1 , 2 ] ,\n \"b\" : { } , \"c\" : [ ] } ",
+      "expect": {
+        "canonical": "{\"a\":[1,2],\"b\":{},\"c\":[]}"
+      }
+    },
+    {
+      "id": "escapes",
+      "description": "Strings escape only what JSON requires, in lowercase hex",
+      "input": "[\"\\u001f\",\"\\u007f\",\"\\u2028\",\"tab\\there\",\"\\/\"]",
+      "expect": {
+        "canonical": "[\"\\u001f\",\"\",\" \",\"tab\\there\",\"/\"]"
+      }
+    }
+  ]
+}

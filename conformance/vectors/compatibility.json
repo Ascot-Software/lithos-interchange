@@ -1,0 +1,632 @@
+{
+  "suite": "compatibility",
+  "base": {
+    "errors": [
+      {
+        "code": "version_retired"
+      },
+      {
+        "code": "must_understand_violation"
+      },
+      {
+        "code": "proposal_created"
+      }
+    ],
+    "events": [],
+    "version": "1.0.0",
+    "contract": "crm-leads",
+    "operations": [
+      {
+        "kind": "query",
+        "name": "deal.list",
+        "path": "/ix/v1/deals",
+        "hints": {
+          "readOnly": true
+        },
+        "input": {
+          "type": "object",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "required": [],
+          "properties": {
+            "stage": {
+              "enum": ["lead", "qualified", "proposal", "negotiation", "won", "lost"],
+              "type": "string"
+            }
+          }
+        },
+        "method": "GET",
+        "output": {
+          "type": "object",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "required": ["deals"],
+          "properties": {
+            "deals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "title",
+                  "companyId",
+                  "contactId",
+                  "owner",
+                  "amount",
+                  "stage",
+                  "closeDate",
+                  "closedAt",
+                  "source",
+                  "createdAt",
+                  "updatedAt",
+                  "company",
+                  "contact"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "owner": {
+                    "type": "string"
+                  },
+                  "stage": {
+                    "enum": ["lead", "qualified", "proposal", "negotiation", "won", "lost"],
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  },
+                  "source": {
+                    "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                    "type": "string"
+                  },
+                  "company": {
+                    "type": ["object", "null"],
+                    "required": ["id", "name"],
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "contact": {
+                    "type": ["object", "null"],
+                    "required": ["id", "name"],
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "closedAt": {
+                    "type": ["string", "null"]
+                  },
+                  "closeDate": {
+                    "type": "string"
+                  },
+                  "companyId": {
+                    "type": ["integer", "null"]
+                  },
+                  "contactId": {
+                    "type": ["integer", "null"]
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Lists deals, newest first, optionally at one stage, such as won"
+      },
+      {
+        "kind": "query",
+        "name": "lead.get",
+        "path": "/ix/v1/leads/{id}",
+        "hints": {
+          "readOnly": true
+        },
+        "input": {
+          "type": "object",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "required": [],
+          "properties": {
+            "id": {
+              "type": ["integer", "null"]
+            }
+          }
+        },
+        "method": "GET",
+        "output": {
+          "$ref": "#/$defs/Lead",
+          "$defs": {
+            "Lead": {
+              "type": "object",
+              "required": [
+                "id",
+                "firstName",
+                "lastName",
+                "email",
+                "phone",
+                "title",
+                "companyId",
+                "owner",
+                "status",
+                "source",
+                "createdAt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["lead", "qualified", "customer", "inactive"],
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "companyId": {
+                  "type": ["integer", "null"]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "firstName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "description": "Reads one lead by its id"
+      },
+      {
+        "kind": "query",
+        "name": "lead.list",
+        "path": "/ix/v1/leads",
+        "hints": {
+          "readOnly": true
+        },
+        "input": {
+          "type": "object",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "required": [],
+          "properties": {
+            "source": {
+              "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+              "type": "string"
+            },
+            "status": {
+              "enum": ["lead", "qualified", "customer", "inactive"],
+              "type": "string"
+            }
+          }
+        },
+        "method": "GET",
+        "output": {
+          "type": "object",
+          "$defs": {
+            "Lead": {
+              "type": "object",
+              "required": [
+                "id",
+                "firstName",
+                "lastName",
+                "email",
+                "phone",
+                "title",
+                "companyId",
+                "owner",
+                "status",
+                "source",
+                "createdAt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["lead", "qualified", "customer", "inactive"],
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "companyId": {
+                  "type": ["integer", "null"]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "firstName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "required": ["leads"],
+          "properties": {
+            "leads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Lead"
+              }
+            }
+          }
+        },
+        "description": "Lists leads and contacts, newest first, optionally by status or source"
+      },
+      {
+        "kind": "command",
+        "name": "lead.upsert",
+        "path": "/ix/v1/leads",
+        "hints": {
+          "idempotent": true,
+          "destructive": false
+        },
+        "input": {
+          "$ref": "#/$defs/LeadUpsert",
+          "$defs": {
+            "LeadUpsert": {
+              "type": "object",
+              "required": ["firstName", "email", "owner", "status", "source"],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "owner": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "phone": {
+                  "type": "string",
+                  "default": "",
+                  "maxLength": 50
+                },
+                "title": {
+                  "type": "string",
+                  "default": "",
+                  "maxLength": 150
+                },
+                "source": {
+                  "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["lead", "qualified", "customer", "inactive"],
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string",
+                  "default": "",
+                  "maxLength": 100
+                },
+                "firstName": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "method": "POST",
+        "output": {
+          "type": "object",
+          "$defs": {
+            "Lead": {
+              "type": "object",
+              "required": [
+                "id",
+                "firstName",
+                "lastName",
+                "email",
+                "phone",
+                "title",
+                "companyId",
+                "owner",
+                "status",
+                "source",
+                "createdAt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": ["website", "referral", "linkedin", "event", "outbound", "partner"],
+                  "type": "string"
+                },
+                "status": {
+                  "enum": ["lead", "qualified", "customer", "inactive"],
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "companyId": {
+                  "type": ["integer", "null"]
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "firstName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "required": ["lead", "created"],
+          "properties": {
+            "lead": {
+              "$ref": "#/$defs/Lead"
+            },
+            "created": {
+              "type": "boolean"
+            }
+          }
+        },
+        "description": "Adds a lead, or updates the one with the same email"
+      }
+    ],
+    "vocabulary": [],
+    "compatibility": "BACKWARD_TRANSITIVE",
+    "must_understand": []
+  },
+  "vectors": [
+    {
+      "id": "add-optional-field",
+      "description": "Add an optional field",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/company",
+          "value": {
+            "type": "string"
+          }
+        }
+      ],
+      "expect": {
+        "class": "additive",
+        "bump": "minor",
+        "notice": false
+      }
+    },
+    {
+      "id": "add-operation-or-event",
+      "description": "Add an operation or event",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/events/-",
+          "value": {
+            "name": "lead.updated",
+            "payload": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expect": {
+        "class": "additive",
+        "bump": "minor",
+        "notice": false
+      }
+    },
+    {
+      "id": "add-enum-value",
+      "description": "Add an enum value",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/source/enum/-",
+          "value": "webinar"
+        }
+      ],
+      "expect": {
+        "class": "additive",
+        "bump": "minor",
+        "notice": true
+      }
+    },
+    {
+      "id": "loosen-constraint",
+      "description": "Loosen a constraint",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/firstName/maxLength",
+          "value": 200
+        }
+      ],
+      "expect": {
+        "class": "additive",
+        "bump": "minor",
+        "notice": false
+      }
+    },
+    {
+      "id": "add-required-input-field",
+      "description": "Add a required input field",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/region",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/operations/3/input/$defs/LeadUpsert/required/-",
+          "value": "region"
+        }
+      ],
+      "expect": {
+        "class": "breaking",
+        "bump": "major",
+        "notice": false
+      }
+    },
+    {
+      "id": "remove-or-rename-field",
+      "description": "Remove or rename a field, operation or event",
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/phone"
+        },
+        {
+          "op": "add",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/phoneNumber",
+          "value": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      ],
+      "expect": {
+        "class": "breaking",
+        "bump": "major",
+        "notice": false
+      }
+    },
+    {
+      "id": "change-type-or-format",
+      "description": "Change a type or format",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/owner/format",
+          "value": "uri"
+        }
+      ],
+      "expect": {
+        "class": "breaking",
+        "bump": "major",
+        "notice": false
+      }
+    },
+    {
+      "id": "tighten-constraint",
+      "description": "Tighten a constraint",
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/firstName/maxLength",
+          "value": 50
+        }
+      ],
+      "expect": {
+        "class": "breaking",
+        "bump": "major",
+        "notice": false
+      }
+    },
+    {
+      "id": "change-must-understand",
+      "description": "Change a must-understand field or its values",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/must_understand/-",
+          "value": {
+            "path": "status"
+          }
+        }
+      ],
+      "expect": {
+        "class": "breaking",
+        "bump": "major",
+        "notice": false
+      }
+    },
+    {
+      "id": "change-descriptions-only",
+      "description": "Change descriptions only",
+      "patch": [
+        {
+          "op": "add",
+          "path": "/operations/3/description",
+          "value": "Adds a lead, or updates one"
+        },
+        {
+          "op": "add",
+          "path": "/operations/3/input/$defs/LeadUpsert/properties/email/description",
+          "value": "Where to reach them"
+        }
+      ],
+      "expect": {
+        "class": "none",
+        "bump": "patch",
+        "notice": false
+      }
+    }
+  ]
+}

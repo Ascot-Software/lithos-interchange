@@ -14,6 +14,15 @@
 
 Lithos proposes terms here from fields that several companies already map the same way.
 
+## The spec and the suite
+
+- A change to what the spec requires changes its page in `spec/`, the schemas in `schemas/` when a
+  format changes, and the vectors that check it, in the same commit.
+- A vector has an `id`, a `description` saying what it checks, and the answer a conforming
+  implementation gives in `expect`. Lithos's implementation must give the same answers before the
+  change merges.
+- A change that only adds keeps the card extension at `v1`. Anything else publishes `v2` beside it.
+
 ## Extensions
 
 An organization's own terms go in `extensions/org.<org>/`, one or more LinkML files named `org.<org>`
