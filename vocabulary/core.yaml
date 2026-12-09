@@ -1,0 +1,84 @@
+id: https://interchange.lithoscloud.com/vocab/core/1.0
+name: core
+title: Core semantic types
+description: >-
+  The semantic types every other Lithos Interchange vocabulary uses for timestamps, dates, money,
+  quantities and contact details, so two apps that agree on a term also agree on its format.
+version: "1.0"
+license: Apache-2.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  core: https://interchange.lithoscloud.com/vocab/core/1.0#
+default_prefix: core
+imports:
+  - linkml:types
+
+types:
+  Timestamp:
+    typeof: string
+    uri: core:Timestamp
+    description: An instant in time as RFC 3339, with a UTC offset or Z, such as 2026-12-09T14:30:00-08:00.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+  Day:
+    typeof: string
+    uri: core:Day
+    description: A calendar day as ISO 8601, such as 2026-12-09, with no time or offset.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  Decimal:
+    typeof: string
+    uri: core:Decimal
+    description: An exact decimal number written as a string, such as 1250.50, so no precision is lost.
+    pattern: "^-?\\d+(\\.\\d+)?$"
+  CurrencyCode:
+    typeof: string
+    uri: core:CurrencyCode
+    description: An ISO 4217 currency code, such as USD.
+    pattern: "^[A-Z]{3}$"
+  CountryCode:
+    typeof: string
+    uri: core:CountryCode
+    description: An ISO 3166-1 alpha-2 country code, such as US.
+    pattern: "^[A-Z]{2}$"
+  EmailAddress:
+    typeof: string
+    uri: core:EmailAddress
+    description: An email address, such as ada@example.com.
+    pattern: "^[^@\\s]+@[^@\\s]+$"
+  PhoneNumber:
+    typeof: string
+    uri: core:PhoneNumber
+    description: A phone number in E.164 form, such as +14155550100.
+    pattern: "^\\+[1-9]\\d{1,14}$"
+  WebAddress:
+    typeof: string
+    uri: core:WebAddress
+    description: An absolute http or https URL.
+    pattern: "^https?://\\S+$"
+  Identifier:
+    typeof: string
+    uri: core:Identifier
+    description: The identifier the source app gives a record. Opaque to every other app.
+
+classes:
+  Money:
+    description: An amount of money in one currency.
+    attributes:
+      amount:
+        description: The amount, as an exact decimal.
+        range: Decimal
+        required: true
+      currency:
+        description: The currency the amount is in.
+        range: CurrencyCode
+        required: true
+  Quantity:
+    description: An amount of something, with the unit it is measured in.
+    attributes:
+      value:
+        description: The amount, as an exact decimal.
+        range: Decimal
+        required: true
+      unit:
+        description: The unit, preferably a UCUM code such as kg, h or {item}.
+        range: string
+        required: true

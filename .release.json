@@ -1,0 +1,3 @@
+{
+  "deploy": [{ "workflow": "Release", "event": "push", "by": "tag" }]
+}

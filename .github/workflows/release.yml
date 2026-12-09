@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish the vocabulary
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+
+      - name: Lint and test
+        run: |
+          make lint
+          make test
+
+      - name: Build
+        run: make build
+
+      - name: Package
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          tar -czf "lithos-interchange-vocabulary-${TAG}.tar.gz" -C dist .
+          cp dist/terms.json "terms-${TAG}.json"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-from-tag \
+            "lithos-interchange-vocabulary-${TAG}.tar.gz" "terms-${TAG}.json" dist/jsonschema/*.schema.json

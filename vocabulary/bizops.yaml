@@ -1,0 +1,227 @@
+id: https://interchange.lithoscloud.com/vocab/bizops/1.0
+name: bizops
+title: Business operations
+description: Tasks, projects, requests and meetings.
+version: "1.0"
+license: Apache-2.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  bizops: https://interchange.lithoscloud.com/vocab/bizops/1.0#
+default_prefix: bizops
+imports:
+  - linkml:types
+  - core
+
+classes:
+  Task:
+    description: A piece of work someone is to do.
+    attributes:
+      id:
+        description: The source app's identifier for the task.
+        range: Identifier
+        recommended: true
+      title:
+        description: What the task is, in a few words.
+        range: string
+        required: true
+      description:
+        description: The task in more detail.
+        range: string
+      status:
+        description: Where the task is.
+        range: TaskStatus
+        recommended: true
+      status_source_label:
+        description: The status as the source app names it.
+        range: string
+      priority:
+        description: How urgent the task is.
+        range: Priority
+      priority_source_label:
+        description: The priority as the source app names it.
+        range: string
+      assignee_email:
+        description: The email address of the person doing it.
+        range: EmailAddress
+      due_on:
+        description: The day it is due.
+        range: Day
+      completed_at:
+        description: When it was finished.
+        range: Timestamp
+      project_id:
+        description: The source app's identifier for the project it belongs to.
+        range: Identifier
+
+  Project:
+    description: A body of work with a goal, made of tasks.
+    attributes:
+      id:
+        description: The source app's identifier for the project.
+        range: Identifier
+        recommended: true
+      name:
+        description: The project's name.
+        range: string
+        required: true
+      description:
+        description: What the project is for.
+        range: string
+      status:
+        description: Where the project is.
+        range: ProjectStatus
+        recommended: true
+      status_source_label:
+        description: The status as the source app names it.
+        range: string
+      owner_email:
+        description: The email address of the person responsible for it.
+        range: EmailAddress
+      starts_on:
+        description: The day it starts.
+        range: Day
+      due_on:
+        description: The day it is due.
+        range: Day
+      budget:
+        description: What the project may spend.
+        range: Money
+        inlined: true
+
+  Request:
+    description: Something a person asks an organization or team to do, such as a purchase or an approval.
+    attributes:
+      id:
+        description: The source app's identifier for the request.
+        range: Identifier
+        recommended: true
+      title:
+        description: What is asked for, in a few words.
+        range: string
+        required: true
+      description:
+        description: The request in more detail.
+        range: string
+      requester_email:
+        description: The email address of the person asking.
+        range: EmailAddress
+        recommended: true
+      status:
+        description: Where the request is.
+        range: RequestStatus
+        recommended: true
+      status_source_label:
+        description: The status as the source app names it.
+        range: string
+      priority:
+        description: How urgent the request is.
+        range: Priority
+      priority_source_label:
+        description: The priority as the source app names it.
+        range: string
+      submitted_at:
+        description: When it was asked.
+        range: Timestamp
+      due_on:
+        description: The day it is needed by.
+        range: Day
+
+  Meeting:
+    description: A time when people meet, in person or online.
+    attributes:
+      id:
+        description: The source app's identifier for the meeting.
+        range: Identifier
+        recommended: true
+      title:
+        description: What the meeting is about.
+        range: string
+        required: true
+      starts_at:
+        description: When it starts.
+        range: Timestamp
+        required: true
+      ends_at:
+        description: When it ends.
+        range: Timestamp
+        recommended: true
+      location:
+        description: Where it happens, either a place or a link to join.
+        range: string
+      organizer_email:
+        description: The email address of the person who arranged it.
+        range: EmailAddress
+      attendee_emails:
+        description: The email addresses of the people invited.
+        range: EmailAddress
+        multivalued: true
+
+enums:
+  TaskStatus:
+    description: Where a task is.
+    permissible_values:
+      to_do:
+        description: Not started.
+      in_progress:
+        description: Being worked on.
+      blocked:
+        description: Waiting on something else.
+      done:
+        description: Finished.
+      cancelled:
+        description: No longer needed.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A status none of the others describe; the source label says which.
+  ProjectStatus:
+    description: Where a project is.
+    permissible_values:
+      planned:
+        description: Agreed, and not started.
+      active:
+        description: Under way.
+      on_hold:
+        description: Paused.
+      completed:
+        description: Finished.
+      cancelled:
+        description: Stopped for good.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A status none of the others describe; the source label says which.
+  RequestStatus:
+    description: Where a request is.
+    permissible_values:
+      open:
+        description: Asked, and nobody has looked at it yet.
+      in_review:
+        description: Someone is deciding.
+      approved:
+        description: Agreed to.
+      rejected:
+        description: Turned down.
+      fulfilled:
+        description: Done.
+      cancelled:
+        description: Withdrawn by the person who asked.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A status none of the others describe; the source label says which.
+  Priority:
+    description: How urgent something is.
+    permissible_values:
+      low:
+        description: Whenever there is time.
+      medium:
+        description: In the normal course of work.
+      high:
+        description: Before most other work.
+      urgent:
+        description: Now.
+      unknown:
+        description: The source app doesn't say.
+      other:
+        description: A priority none of the others describe; the source label says which.
