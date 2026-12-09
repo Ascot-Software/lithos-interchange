@@ -1,0 +1,9 @@
+title = "lithos-interchange"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Detached JWS test vectors made with throwaway keys whose private halves were never kept"
+targetRules = ["jwt"]
+paths = ['''^conformance/vectors/signatures\.json$''']
